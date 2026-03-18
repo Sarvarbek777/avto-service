@@ -1,0 +1,64 @@
+{% load widget_tweaks %}
+
+<div class="leaflet-maps-widget">
+    <div class="map-container">
+        <div id="leaflet-map-{{ name }}" 
+             style="width: {{ map_width }}px; height: {{ map_height }}px; border: 1px solid #ccc;">
+        </div>
+    </div>
+    
+    <div class="coordinates-input" style="margin-top: 10px;">
+        <div class="form-row">
+            <div class="form-col">
+                <label for="{{ name }}_lat">Latitude:</label>
+                <input type="text" 
+                       id="{{ name }}_lat" 
+                       name="{{ name }}_lat" 
+                       class="form-control" 
+                       placeholder="Enter latitude"
+                       style="width: 200px;">
+            </div>
+            <div class="form-col">
+                <label for="{{ name }}_lon">Longitude:</label>
+                <input type="text" 
+                       id="{{ name }}_lon" 
+                       name="{{ name }}_lon" 
+                       class="form-control" 
+                       placeholder="Enter longitude"
+                       style="width: 200px;">
+            </div>
+        </div>
+        
+        <div class="form-row" style="margin-top: 10px;">
+            <div class="form-col">
+                <label for="{{ name }}_address">Address:</label>
+                <input type="text" 
+                       id="{{ name }}_address" 
+                       name="{{ name }}_address" 
+                       class="form-control" 
+                       placeholder="Enter address"
+                       style="width: 400px;">
+            </div>
+            <div class="form-col">
+                <button type="button" 
+                        id="{{ name }}_geocode" 
+                        class="btn btn-secondary"
+                        style="margin-left: 10px;">
+                    Find Address
+                </button>
+            </div>
+        </div>
+        
+        <!-- Hidden field for the actual PointField value -->
+        <input type="hidden" 
+               id="{{ name }}" 
+               name="{{ name }}" 
+               value="{{ value }}">
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    initializeLeafletMap('{{ name }}', {{ default_lat }}, {{ default_lon }}, {{ default_zoom }});
+});
+</script>
